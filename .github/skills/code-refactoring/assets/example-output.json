@@ -1,0 +1,25 @@
+{
+  "input": {
+    "language": "python",
+    "code": "def greet_primary(name):\n    return f\"Hello, {name}\"\n\ndef greet_secondary(name):\n    return f\"Hello, {name}\""
+  },
+  "expected_response": {
+    "summary": "Repeated greeting formatting can be extracted without changing either call site's result.",
+    "suggestions": [
+      {
+        "category": "refactoring",
+        "severity": "INFO",
+        "description": "Static evidence: the same formatting expression appears in both functions. Model assessment: this duplication may cause future formatting changes to diverge.",
+        "line": 2,
+        "recommendation": "Extract a small shared formatting helper and verify both callers preserve their current inputs, outputs, and exceptions."
+      }
+    ],
+    "skills_applied": [
+      {
+        "name": "code-refactoring",
+        "description": "Evaluated duplication and behavior preservation."
+      }
+    ],
+    "simulated": false
+  }
+}

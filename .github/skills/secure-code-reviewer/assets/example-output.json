@@ -1,0 +1,26 @@
+{
+  "input": {
+    "language": "python",
+    "context": "Assume user_id originates from an untrusted HTTP request parameter.",
+    "code": "def find_user(cursor, user_id):\n    query = \"SELECT * FROM users WHERE id = '\" + user_id + \"'\"\n    return cursor.execute(query)"
+  },
+  "expected_response": {
+    "summary": "The query construction is vulnerable if user_id is controlled by an external caller.",
+    "findings": [
+      {
+        "category": "injection",
+        "severity": "HIGH",
+        "description": "Static evidence: user_id is concatenated into the SQL expression. Model assessment: this may permit SQL injection if the value is externally controlled (CWE-89).",
+        "line": 2,
+        "recommendation": "Use a parameterized query so user_id is bound as data rather than inserted into SQL syntax."
+      }
+    ],
+    "skills_applied": [
+      {
+        "name": "secure-code-reviewer",
+        "description": "Checked trust boundaries and SQL query construction."
+      }
+    ],
+    "simulated": false
+  }
+}

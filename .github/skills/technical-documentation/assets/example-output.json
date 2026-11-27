@@ -1,0 +1,16 @@
+{
+  "input": {
+    "language": "python",
+    "code": "def format_greeting(name: str) -> str:\n    return f\"Hello, {name}\""
+  },
+  "expected_response": {
+    "documentation": "## `format_greeting(name: str) -> str`\n\nFormats a greeting for the supplied name.\n\n### Parameters\n- `name`: Name to include in the greeting.\n\n### Returns\nA greeting string containing `name`.\n\n### Example\n`format_greeting(\"Ada\")` returns `\"Hello, Ada\"`.",
+    "skills_applied": [
+      {
+        "name": "technical-documentation",
+        "description": "Documented the visible function interface and example."
+      }
+    ],
+    "simulated": false
+  }
+}

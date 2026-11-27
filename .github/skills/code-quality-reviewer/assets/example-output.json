@@ -1,0 +1,25 @@
+{
+  "input": {
+    "language": "python",
+    "code": "def f(name): return f\"Hello, {name}\""
+  },
+  "expected_response": {
+    "summary": "One naming issue makes the function's purpose unclear.",
+    "findings": [
+      {
+        "category": "naming",
+        "severity": "LOW",
+        "description": "Model assessment: The function name 'f' does not communicate that it formats a greeting.",
+        "line": 1,
+        "recommendation": "Rename the function to 'format_greeting' or another name matching its intended behavior."
+      }
+    ],
+    "skills_applied": [
+      {
+        "name": "code-quality-reviewer",
+        "description": "Reviewed naming and maintainability."
+      }
+    ],
+    "simulated": false
+  }
+}
